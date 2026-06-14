@@ -1,0 +1,247 @@
+:root {
+    box-sizing: border-box;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: lime;
+    background-color: green;
+    background-image: url('https://pixabay.com/get/ga750a65a5c6c403d49470a800f762e9b09cf3834b9dda3be9f0e68b654bf57ef1f11f572129bcfc16035fb1a8fb9155fde98a7ccf0f74f1e1b234c0acdcf3cdc7e8a20a2e1837551f1c9b82b1edbdb36.jpg?attachment=true');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+header {
+    display: flex;
+    justify-content: flex-end;
+    width: min(1000px, 100%);
+    max-width: 100%;
+    padding: 0 24px 12px;
+    box-sizing: border-box;
+}
+
+.theme-toggle {
+    background-color: rgba(0, 0, 0, 0.9);
+    color: lime;
+    border: 1px solid #8fff3f;
+    border-radius: 24px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    transform: scale(1.03);
+    background-color: rgba(0, 0, 0, 1);
+}
+
+main {
+    width: min(1000px, 100%);
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 30px;
+    padding: 24px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+body.loaded main {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h1,
+h2 {
+    background-color: black;
+    color: white;
+    border-radius: 30px;
+    margin: 0 0 20px;
+}
+
+h1 {
+    padding: 20px;
+}
+
+h2 {
+    padding: 15px;
+}
+
+p {
+    background-color: darkgreen;
+    color: lime;
+    border-top-left-radius: 30px;
+    border-bottom-right-radius: 15px;
+    padding: 12px;
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+#description,
+#info {
+    background-color: darkgreen;
+    color: greenyellow;
+    padding: 18px;
+    margin: 0 0 20px;
+}
+
+#description {
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+#info {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+ul {
+    padding: 0;
+    margin: 0 0 20px;
+    list-style-position: inside;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+li {
+    background-color: black;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 0;
+    text-align: center;
+    min-width: 120px;
+}
+
+.button {
+    display: inline-block;
+    background-color: black;
+    color: lime;
+    border-radius: 20px;
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+    transform: scale(1.02);
+    background-color: #111;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: lime;
+}
+
+.trademark {
+    font-size: 14px;
+    color: white;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 30px;
+    padding: 10px 0;
+    margin: 0 auto 20px;
+}
+
+footer {
+    width: min(1000px, 100%);
+    text-align: center;
+    color: white;
+    margin-top: 20px;
+}
+
+.quote-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    color: #d6ff94;
+    padding: 18px 22px;
+    margin: 0 0 20px;
+    font-style: italic;
+}
+
+li.highlight {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.cinema-mode {
+    color: #d4ff6b;
+    background-color: #040404;
+    background-blend-mode: normal;
+}
+
+body.cinema-mode main {
+    background: rgba(0, 0, 0, 0.92);
+}
+
+body.cinema-mode p,
+body.cinema-mode #description,
+body.cinema-mode #info,
+body.cinema-mode li {
+    color: #d4ff6b;
+}
+
+body.cinema-mode a,
+body.cinema-mode .button,
+body.cinema-mode .theme-toggle {
+    color: #d4ff6b;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    h1,
+    h2,
+    p,
+    #description,
+    #info,
+    .button,
+    ul {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    li {
+        min-width: 100px;
+        flex: 1 1 100%;
+    }
+}
